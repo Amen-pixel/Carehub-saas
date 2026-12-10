@@ -1,0 +1,108 @@
+# CareHub — SaaS multi-tenant de gestion de clinique
+
+Plateforme **SaaS B2B multi-tenant** permettant à chaque clinique ou cabinet
+médical de créer son espace isolé pour gérer ses patients, ses rendez-vous,
+sa facturation et ses paiements locaux (Mobile Money).
+
+## Architecture
+
+```
+carehub-saas/
+├── docker-compose.yml      # 1 commande : db + backend + frontend
+├── frontend/               # Next.js 14 + TypeScript (port 3000)
+├── backend/                # Laravel 12 + PostgreSQL (port 8000)
+│   └── app/
+│       ├── Http/Middleware/  # Auth JWT (cookie HttpOnly)
+│       ├── Support/          # TokenService (rotation), Roles (RBAC)
+│       └── Http/Controllers/Api/V1/
+└── .github/workflows/      # CI : tests backend + build frontend
+```
+
+| Service | Stack | Rôle |
+| --- | --- | --- |
+| `db` | PostgreSQL 16 | Base de données (volume Docker) |
+| `backend` | Laravel 12 / PHP 8.4 | API REST `/api/v1`, auth JWT, RBAC, multi-tenancy |
+| `frontend` | Next.js 14 / TypeScript | Interface (login, inscription, dashboard) |
+
+## Démarrage rapide (Docker)
+
+Prérequis : Docker + Docker Compose.
+
+```bash
+docker compose up --build
+```
+
+- Frontend : http://localhost:3000
+- API : http://localhost:8000/api/v1/health
+
+Les migrations et le seed de démonstration s'exécutent automatiquement au
+premier démarrage du backend.
+
+### Comptes de démonstration
+
+| Rôle | Email | Mot de passe |
+| --- | --- | --- |
+| Administrateur | `admin@carehub.demo` | `Demo1234!` |
+| Manager | `manager@carehub.demo` | `Demo1234!` |
+| Secrétaire | `secretary@carehub.demo` | `Demo1234!` |
+| Praticien | `practitioner@carehub.demo` | `Demo1234!` |
+
+Ou **créez votre propre clinique** via « Créer ma clinique » sur la page de
+connexion : une organisation isolée et un compte admin sont créés
+automatiquement.
+
+## Phase A (terminée) — socle technique
+
+- **Multi-tenancy** : table `organizations`, `organization_id` sur les
+  utilisateurs et (phases suivantes) toutes les données métier ; chaque
+  requête est filtrée par organisation (tests d'isolation inclus)
+- **RBAC** : rôles `platform_admin`, `admin`, `manager`, `secretary`,
+  `practitioner` avec matrice de permissions centralisée (`App\Support\Roles`)
+- **Authentification moderne** :
+  - JWT d'accès HS256 (15 min) en cookie **HttpOnly**
+  - Refresh token opaque rotatif (30 jours), SHA-256 stocké en base,
+    cookie HttpOnly scopé `/api/v1/auth`
+  - **Détection de réutilisation** : si un ancien refresh token est
+    réutilisé, toutes les sessions de l'utilisateur sont révoquées
+- **Docker Compose** : une commande lance les 3 services
+- **Tests** : 11 tests PHPUnit (auth, rotation, isolation, RBAC) — voir ci-dessous
+
+## Tests
+
+Backend (PHPUnit, SQLite en mémoire) :
+
+```bash
+docker compose run --rm --entrypoint sh backend -c \
+  "APP_ENV=testing APP_KEY=base64:VOTRE_CLE JWT_SECRET=secret-de-test DB_CONNECTION=sqlite DB_DATABASE=:memory: SESSION_DRIVER=array CACHE_STORE=array php artisan test"
+```
+
+Frontend :
+
+```bash
+cd frontend && npm run build
+```
+
+La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue ces vérifications
+à chaque push.
+
+## Roadmap
+
+- [x] **Phase A** — Docker, auth JWT + refresh HttpOnly, multi-tenancy, RBAC, dashboard
+- [ ] **Phase B** — Patients, praticiens, rendez-vous (agenda, statuts)
+- [ ] **Phase C** — Factures, paiements FedaPay/KKiaPay (webhooks signés et
+      idempotents), reçus PDF
+- [ ] **Phase D** — Déploiement en ligne (Render/Railway) avec compte démo
+
+## Sécurité — notes
+
+- Les tokens ne sont **jamais** renvoyés dans le corps JSON : uniquement en
+  cookies `HttpOnly` (`Secure` activable via `AUTH_COOKIE_SECURE=true` en production).
+- `backend/.env` (secrets, mot de passe BDD) n'est jamais commité ; voir
+  `backend/.env.example`.
+- Le seed de démonstration (`CAREHUB_SEED_DEMO=true`) est destiné au dev local :
+  le désactiver en production.
+
+## Variables d'environnement
+
+Voir `backend/.env.example` (Laravel) et `.env.example` à la racine
+(paramètres Compose : noms d'accès PostgreSQL, URL publique du frontend).

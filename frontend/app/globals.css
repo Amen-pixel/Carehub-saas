@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+
+:root {
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --bg: #f0fdfa;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #ccfbf1;
+  --error-bg: #fef2f2;
+  --error-text: #991b1b;
+  --radius: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--teal); font-weight: 600; }
+
+/* Formulaires / pages publiques */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+}
+
+.auth-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: min(440px, 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+.auth-card h1 { margin: 0 0 6px; font-size: 1.9rem; }
+.auth-card h1 .logo-accent { color: var(--teal); }
+.auth-subtitle { color: var(--muted); margin: 0 0 24px; }
+
+label { display: block; font-weight: 600; font-size: 0.9rem; margin: 16px 0 6px; }
+input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font: inherit;
+}
+input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; border: 1px solid #cbd5e1;
+  background: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  color: var(--text);
+}
+.btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; width: 100%; margin-top: 20px; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-demo { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+
+.form-error {
+  background: var(--error-bg); color: var(--error-text);
+  border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; margin-top: 16px;
+}
+.auth-switch { text-align: center; margin-top: 20px; color: var(--muted); }
+.demo-box {
+  margin-top: 20px; background: #f0fdfa; border: 1px dashed #5eead4;
+  border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; color: #115e59;
+}
+
+/* Dashboard */
+.topbar {
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.topbar .brand { font-size: 1.35rem; font-weight: 800; }
+.topbar .brand span { color: var(--teal); }
+.topbar .session-info { color: var(--muted); font-size: 0.92rem; }
+
+.dashboard { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+.dashboard h1 { margin: 0 0 4px; font-size: 1.8rem; }
+.dashboard .subtitle { color: var(--muted); margin: 0 0 24px; }
+
+.stats-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.card h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.stat-label { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 0; }
+.stat-value { font-size: 1.6rem; font-weight: 800; margin: 6px 0 2px; }
+.stat-hint { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+.modules-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 20px; }
+.module-card .badge {
+  display: inline-block; background: #fef9c3; color: #854d0e; border-radius: 999px;
+  padding: 2px 10px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; font-size: 0.94rem; }
+th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.role-pill {
+  display: inline-block; background: #ccfbf1; color: #115e59; border-radius: 999px;
+  padding: 2px 10px; font-size: 0.82rem; font-weight: 700;
+}
+.loading { padding: 60px 20px; text-align: center; color: var(--muted); }
