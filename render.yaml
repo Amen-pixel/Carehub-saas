@@ -1,0 +1,74 @@
+# Blueprint Render — CareHub (démo)
+# À appliquer depuis https://dashboard.render.com/blueprints/new
+# (connecter ce dépôt GitHub, puis "Apply"). Les secrets sont générés
+# ou demandés par Render : rien de sensible dans ce fichier.
+
+services:
+  - type: web
+    runtime: docker
+    name: carehub-api
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        fromService:
+          name: carehub-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DATABASE_URL
+        fromDatabase:
+          name: carehub-db
+          property: connectionString
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: APP_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        fromService:
+          name: carehub-web
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: AUTH_COOKIE_SAME_SITE
+        value: Lax
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: CAREHUB_SEED_DEMO
+        value: "true"
+      - key: PAYMENTS_PROVIDER
+        value: mock
+
+  - type: web
+    runtime: docker
+    name: carehub-web
+    region: frankfurt
+    plan: free
+    rootDir: frontend
+    healthCheckPath: /login
+    envVars:
+      - key: INTERNAL_API_URL
+        fromService:
+          name: carehub-api
+          type: web
+          property: hostport
+      - key: NEXT_PUBLIC_API_URL
+        value: ""
+
+databases:
+  - name: carehub-db
+    region: frankfurt
+    plan: free
+    postgresMajorVersion: "16"

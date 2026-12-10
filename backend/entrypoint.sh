@@ -6,27 +6,32 @@ cd /var/www/html
 # Générer .env depuis les variables d'environnement du conteneur (source unique :
 # le serveur web intégré ne reçoit pas les variables du processus comme l'CLI artisan).
 if [ ! -f .env ]; then
-    env | grep -E '^(APP_NAME|APP_ENV|APP_DEBUG|APP_URL|LOG_CHANNEL|DB_CONNECTION|DB_HOST|DB_PORT|DB_DATABASE|DB_USERNAME|DB_PASSWORD|SESSION_DRIVER|SESSION_LIFETIME|BROADCAST_CONNECTION|FILESYSTEM_DISK|QUEUE_CONNECTION|CACHE_STORE|JWT_SECRET|JWT_ACCESS_TTL_MINUTES|REFRESH_TOKEN_TTL_DAYS|AUTH_COOKIE_SECURE|FRONTEND_URL|CAREHUB_SEED_DEMO)=' > .env || cp .env.example .env
+    env | grep -E '^(APP_NAME|APP_ENV|APP_KEY|APP_DEBUG|APP_URL|LOG_CHANNEL|DB_CONNECTION|DATABASE_URL|DB_HOST|DB_PORT|DB_DATABASE|DB_USERNAME|DB_PASSWORD|SESSION_DRIVER|SESSION_LIFETIME|BROADCAST_CONNECTION|FILESYSTEM_DISK|QUEUE_CONNECTION|CACHE_STORE|JWT_SECRET|JWT_ACCESS_TTL_MINUTES|REFRESH_TOKEN_TTL_DAYS|AUTH_COOKIE_SECURE|AUTH_COOKIE_SAME_SITE|FRONTEND_URL|CAREHUB_SEED_DEMO|PAYMENTS_PROVIDER|FEDAPAY_|KKIAPAY_)=' > .env || cp .env.example .env
 fi
 
-# Générer la clé applicative si elle est absente (premier démarrage).
+# Une clé fournie par la plateforme (ex. Render generateValue : base64 256 bits
+# sans le préfixe Laravel) est normalisée plutôt que régénérée à chaque démarrage.
+if grep -q '^APP_KEY=[A-Za-z0-9+/]\{43,\}=$' .env && ! grep -q '^APP_KEY=base64:' .env; then
+    sed -i 's/^APP_KEY=/APP_KEY=base64:/' .env
+fi
+
+# Générer la clé applicative si elle est absente (premier démarrage local).
 if ! grep -q '^APP_KEY=base64:' .env; then
     php artisan key:generate --force --no-interaction
 fi
 
-# Attendre PostgreSQL (le healthcheck Compose suffit en général, ceinture + bretelles).
-DB_HOST_VALUE="${DB_HOST:-db}"
-DB_PORT_VALUE="${DB_PORT:-5432}"
-echo "[carehub] attente de PostgreSQL sur ${DB_HOST_VALUE}:${DB_PORT_VALUE}…"
-for i in $(seq 1 30); do
-    if pg_isready -h "$DB_HOST_VALUE" -p "$DB_PORT_VALUE" >/dev/null 2>&1; then
-        break
+# Migrations avec attente de la base (réessaie jusqu'à ~60 s :
+# fonctionne en local via DB_HOST=db comme en production via DATABASE_URL).
+echo "[carehub] migrations…"
+attempt=1
+until php artisan migrate --force --no-interaction; do
+    if [ "$attempt" -ge 30 ]; then
+        echo "[carehub] base injoignable après 30 tentatives, abandon." >&2
+        exit 1
     fi
+    attempt=$((attempt + 1))
     sleep 2
 done
-
-echo "[carehub] migrations…"
-php artisan migrate --force --no-interaction
 
 if [ "${CAREHUB_SEED_DEMO:-false}" = "true" ]; then
     echo "[carehub] seed démo…"
