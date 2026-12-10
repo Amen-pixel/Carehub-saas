@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
+use App\Models\Invoice;
 use App\Models\Patient;
+use App\Models\Payment;
 use App\Models\User;
 use App\Support\AppointmentStatus;
 use App\Support\Roles;
@@ -40,6 +42,16 @@ class DashboardController extends Controller
                 'practitioners_total' => User::where('organization_id', $organizationId)
                     ->where('role', Roles::PRACTITIONER)
                     ->count(),
+                'invoices_total' => Invoice::where('organization_id', $organizationId)
+                    ->where('status', '!=', 'cancelled')
+                    ->count(),
+                'outstanding_xof' => (int) Invoice::where('organization_id', $organizationId)
+                    ->whereIn('status', ['issued', 'partially_paid'])
+                    ->sum('total_amount_xof')
+                    - (int) Payment::where('organization_id', $organizationId)
+                        ->where('status', Payment::STATUS_SUCCESSFUL)
+                        ->whereHas('invoice', fn ($q) => $q->whereIn('status', ['issued', 'partially_paid']))
+                        ->sum('amount_xof'),
             ],
         ]);
     }

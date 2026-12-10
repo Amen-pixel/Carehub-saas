@@ -97,11 +97,16 @@ export default function DashboardPage() {
               <p className="stat-hint">Agenda, confirmations et suivi des consultations.</p>
             </article>
           </Link>
-          <article className="card module-card">
-            <span className="badge">Phase C</span>
-            <h2>Facturation & paiements</h2>
-            <p className="stat-hint">Factures, Mobile Money (FedaPay/KKiaPay) et reçus PDF.</p>
-          </article>
+          <Link href="/billing" className="module-link">
+            <article className="card module-card">
+              <span className="badge badge-live">Disponible</span>
+              <h2>Facturation & paiements</h2>
+              <p className="stat-hint">
+                Factures, Mobile Money (FedaPay/KKiaPay) et reçus PDF.
+                {stats ? ` Reste à recouvrer : ${stats.outstanding_xof.toLocaleString('fr-FR')} FCFA.` : ''}
+              </p>
+            </article>
+          </Link>
         </section>
 
         <section className="card" aria-label="Équipe">

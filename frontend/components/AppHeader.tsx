@@ -31,6 +31,7 @@ export default function AppHeader({ organizationName, roleLabel }: Props) {
           <Link href="/dashboard">Accueil</Link>
           <Link href="/patients">Patients</Link>
           <Link href="/appointments">Rendez-vous</Link>
+          <Link href="/billing">Facturation</Link>
         </nav>
       </div>
       <div className="topbar-right">

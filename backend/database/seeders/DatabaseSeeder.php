@@ -3,8 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Appointment;
+use App\Models\Invoice;
 use App\Models\Organization;
 use App\Models\Patient;
+use App\Models\Payment;
 use App\Models\User;
 use App\Support\AppointmentStatus;
 use App\Support\Roles;
@@ -101,6 +103,66 @@ class DatabaseSeeder extends Seeder
                     ]
                 );
             }
+        }
+
+        // --- Phase C : factures de démonstration (une payée, deux impayées) ---
+        if (! Invoice::where('organization_id', $organization->id)->exists()) {
+            $year = Carbon::now()->year;
+            $completedAppointment = Appointment::where('organization_id', $organization->id)
+                ->where('patient_id', $patients[0]->id)
+                ->where('status', AppointmentStatus::COMPLETED)
+                ->first();
+
+            $makeInvoice = function (Patient $patient, array $items, string $status, ?Appointment $appointment = null) use ($organization, $year) {
+                static $sequence = 0;
+                $sequence++;
+                $total = array_sum(array_map(fn ($i) => $i[1] * $i[2], $items));
+
+                $invoice = Invoice::create([
+                    'organization_id' => $organization->id,
+                    'patient_id' => $patient->id,
+                    'appointment_id' => $appointment?->id,
+                    'number' => sprintf('INV-%d-%04d', $year, $sequence),
+                    'issued_at' => Carbon::today()->toDateString(),
+                    'due_date' => Carbon::today()->addDays(7)->toDateString(),
+                    'total_amount_xof' => $total,
+                    'status' => $status,
+                ]);
+                foreach ($items as [$description, $quantity, $unitPrice]) {
+                    $invoice->items()->create([
+                        'description' => $description,
+                        'quantity' => $quantity,
+                        'unit_amount_xof' => $unitPrice,
+                    ]);
+                }
+
+                return $invoice;
+            };
+
+            $paidInvoice = $makeInvoice($patients[0], [
+                ['Consultation de suivi', 1, 15000],
+                ['Analyses sanguines', 1, 10000],
+            ], 'paid', $completedAppointment);
+
+            Payment::create([
+                'organization_id' => $organization->id,
+                'invoice_id' => $paidInvoice->id,
+                'amount_xof' => 25000,
+                'provider' => 'mock',
+                'provider_transaction_id' => 'mock_seed_paid_invoice',
+                'channel' => 'mtn',
+                'phone_number' => $patients[0]->phone,
+                'status' => Payment::STATUS_SUCCESSFUL,
+                'paid_at' => now(),
+            ]);
+
+            $makeInvoice($patients[1], [
+                ['Première consultation', 1, 20000],
+            ], 'issued');
+
+            $makeInvoice($patients[2], [
+                ['Consultation de contrôle', 1, 15000],
+            ], 'issued');
         }
     }
 }

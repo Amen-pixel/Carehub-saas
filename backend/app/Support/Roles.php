@@ -40,7 +40,8 @@ class Roles
         self::SECRETARY => [
             'patients.view', 'patients.manage',
             'appointments.view', 'appointments.manage',
-            'invoices.view',
+            'invoices.view', 'invoices.manage',
+            'payments.manage',
         ],
         self::PRACTITIONER => [
             'appointments.view',

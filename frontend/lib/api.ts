@@ -72,11 +72,61 @@ export interface Practitioner {
   role: string;
 }
 
+export interface InvoiceItem {
+  id: number;
+  description: string;
+  quantity: number;
+  unit_amount_xof: number;
+  line_total_xof: number;
+}
+
+export interface InvoicePayment {
+  id: number;
+  amount_xof: number;
+  provider: string;
+  channel: string | null;
+  status: string;
+  paid_at: string | null;
+}
+
+export interface Invoice {
+  id: number;
+  number: string;
+  issued_at: string | null;
+  due_date: string | null;
+  status: string;
+  total_amount_xof: number;
+  amount_paid_xof: number;
+  remaining_xof: number;
+  notes: string | null;
+  patient: { id: number; full_name: string; phone: string } | null;
+  items: InvoiceItem[];
+  payments: InvoicePayment[];
+}
+
+export interface InitiatePaymentResponse {
+  data: {
+    id: number;
+    amount_xof: number;
+    provider: string;
+    provider_transaction_id: string | null;
+    provider_payment_url: string | null;
+    channel: string | null;
+    status: string;
+    paid_at: string | null;
+  };
+  widget?: { public_key: string; amount: number; sandbox: boolean; reference: string } | null;
+  invoice_status: string;
+  remaining_xof: number;
+}
+
 export interface DashboardStats {
   patients_total: number;
   appointments_today: number;
   upcoming_appointments: number;
   practitioners_total: number;
+  invoices_total: number;
+  outstanding_xof: number;
 }
 
 export class ApiError extends Error {
@@ -172,7 +222,30 @@ export const api = {
 
   // Dashboard
   dashboardStats: () => request<{ data: DashboardStats }>('/v1/dashboard/stats'),
+
+  // Facturation & paiements
+  invoices: () => request<{ data: Invoice[] }>('/v1/invoices'),
+  createInvoice: (payload: {
+    patient_id: number;
+    appointment_id?: number | null;
+    due_date?: string | null;
+    notes?: string | null;
+    items: { description: string; quantity: number; unit_amount_xof: number }[];
+  }) => post<{ data: Invoice }>('/v1/invoices', payload),
+  cancelInvoice: (id: number) => del<{ data: Invoice }>(`/v1/invoices/${id}`),
+  initiatePayment: (invoiceId: number, payload: {
+    amount_xof: number;
+    provider: string;
+    channel: string;
+    phone_number: string;
+    simulate_outcome: string;
+  }) => post<InitiatePaymentResponse>(`/v1/invoices/${invoiceId}/payments`, payload),
 };
+
+/** URL de téléchargement du reçu PDF (les cookies HttpOnly sont envoyés par le navigateur). */
+export function invoicePdfUrl(invoiceId: number): string {
+  return `${API_URL}/api/v1/invoices/${invoiceId}/pdf`;
+}
 
 /** Charge la session ; si l'access token a expiré, tente un refresh (rotation) puis réessaie. */
 export async function loadSession(): Promise<MeResponse> {

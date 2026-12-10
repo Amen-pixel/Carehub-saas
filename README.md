@@ -69,7 +69,14 @@ automatiquement.
   tenant-scopé), agenda filtré par date/praticien/statut, **anti-chevauchement**
   praticien/patient, workflow de statuts (`scheduled → confirmed → completed`,
   `no_show`, annulation conservant l'historique), statistiques dashboard scopées tenant
-- **Tests** : 17 tests PHPUnit (auth, rotation, isolation, RBAC, patients, rendez-vous) — voir ci-dessous
+- **Phase C — Facturation & paiements** : factures multi-lignes numérotées par
+  organisation (montants en FCFA), encaissements partiels/totaux via une
+  interface prestataire commune — **démo simulée** intégrée, **FedaPay** (page
+  hébergée) et **KKiaPay** (vérification serveur) branchables avec des clés
+  sandbox — **webhooks signés** (HMAC), **idempotents** et journalisés,
+  **reçus PDF** générés côté serveur
+- **Tests** : 24 tests PHPUnit (auth, rotation, isolation, RBAC, patients,
+  rendez-vous, factures, webhooks) — voir ci-dessous
 
 ## Tests
 
@@ -93,8 +100,11 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue ces vérifications
 
 - [x] **Phase A** — Docker, auth JWT + refresh HttpOnly, multi-tenancy, RBAC, dashboard
 - [x] **Phase B** — Patients, praticiens, rendez-vous (agenda, statuts)
-- [ ] **Phase C** — Factures, paiements FedaPay/KKiaPay (webhooks signés et
-      idempotents), reçus PDF
+- [x] **Phase C** — Factures, paiements FedaPay/KKiaPay (webhooks signés et
+      idempotents), reçus PDF. Mode démo simulé par défaut ; brancher vos
+      propres clés **sandbox** via `FEDAPAY_*` / `KKIAPAY_*` dans `backend/.env`
+      (voir `backend/.env.example`), puis valider avec les formats réels des
+      prestataires avant la production.
 - [ ] **Phase D** — Déploiement en ligne (Render/Railway) avec compte démo
 
 ## Sécurité — notes
