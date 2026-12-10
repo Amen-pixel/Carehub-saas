@@ -41,4 +41,31 @@ class UserController extends Controller
 
         return response()->json(['data' => $users]);
     }
+
+    /**
+     * Praticiens de l'organisation (pour les formulaires de rendez-vous).
+     * Visible avec la permission `appointments.view` (plus large que `users.view`).
+     */
+    public function practitioners(Request $request): JsonResponse
+    {
+        if (! Roles::can((string) $request->attributes->get('role'), 'appointments.view')) {
+            return response()->json(['message' => 'Permissions insuffisantes pour cette action.'], 403);
+        }
+
+        $organizationId = $request->attributes->get('organization_id');
+
+        $practitioners = User::where('organization_id', $organizationId)
+            ->where('role', Roles::PRACTITIONER)
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'email', 'role'])
+            ->map(fn (User $u) => [
+                'id' => $u->id,
+                'name' => $u->name,
+                'email' => $u->email,
+                'role' => $u->role,
+            ]);
+
+        return response()->json(['data' => $practitioners]);
+    }
 }

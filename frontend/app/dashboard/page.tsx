@@ -1,32 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { api, loadSession, type MeResponse, type OrgUser } from '@/lib/api';
-
-const MODULES = [
-  {
-    title: 'Patients',
-    text: 'Dossiers patients, historique et recherche rapide pour l’accueil.',
-    detail: 'Phase B',
-  },
-  {
-    title: 'Rendez-vous',
-    text: 'Agenda des praticiens, réservation et rappels pour réduire les absences.',
-    detail: 'Phase B',
-  },
-  {
-    title: 'Facturation & paiements',
-    text: 'Factures, paiements Mobile Money (FedaPay/KKiaPay) et reçus PDF automatiques.',
-    detail: 'Phase C',
-  },
-];
+import AppHeader from '@/components/AppHeader';
+import {
+  api,
+  loadSession,
+  type DashboardStats,
+  type MeResponse,
+  type OrgUser,
+} from '@/lib/api';
 
 export default function DashboardPage() {
   const router = useRouter();
   const [session, setSession] = useState<MeResponse | null>(null);
   const [users, setUsers] = useState<OrgUser[] | null>(null);
-  const [error, setError] = useState('');
+  const [stats, setStats] = useState<DashboardStats | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -41,110 +31,106 @@ export default function DashboardPage() {
             setUsers(null);
           }
         }
+        try {
+          const response = await api.dashboardStats();
+          setStats(response.data);
+        } catch {
+          setStats(null);
+        }
       } catch {
         router.replace('/login');
       }
     })();
   }, [router]);
 
-  async function logout() {
-    try {
-      await api.logout();
-    } catch {
-      // Même en cas d'échec réseau, on revient à l'écran de connexion.
-    }
-    router.push('/login');
-  }
-
   if (!session) {
     return <p className="loading">Chargement de votre espace…</p>;
   }
 
-  const { user, organization, permissions } = session;
+  const { user, organization } = session;
 
   return (
     <>
-      <header className="topbar">
-        <div>
-          <span className="brand">
-            Care<span>Hub</span>
-          </span>{' '}
-          <span className="session-info">
-            {organization?.name ?? 'Plateforme'} — {user.role_label}
-          </span>
-        </div>
-        <button type="button" className="btn" onClick={logout}>
-          Se déconnecter
-        </button>
-      </header>
-
+      <AppHeader organizationName={organization?.name ?? null} roleLabel={user.role_label} />
       <main className="dashboard">
         <h1>Bonjour, {user.name}</h1>
         <p className="subtitle">
-          Vous êtes connecté à <strong>{organization?.name}</strong> ({organization?.slug}) avec le rôle{' '}
-          <strong>{user.role_label}</strong>. Vos données sont isolées des autres organisations.
+          Espace <strong>{organization?.name}</strong> ({organization?.slug}) — vos données sont isolées des
+          autres organisations.
         </p>
-
-        {error && <p className="form-error">{error}</p>}
 
         <section className="stats-grid" aria-label="Résumé">
           <article className="card">
-            <p className="stat-label">Organisation</p>
-            <p className="stat-value" style={{ fontSize: '1.2rem' }}>{organization?.type === 'clinic' ? 'Clinique' : organization?.type}</p>
-            <p className="stat-hint">{organization?.city ?? 'Ville non renseignée'}</p>
+            <p className="stat-label">Patients</p>
+            <p className="stat-value">{stats ? stats.patients_total : '—'}</p>
+            <p className="stat-hint">Dossiers dans votre organisation</p>
           </article>
           <article className="card">
-            <p className="stat-label">Votre rôle</p>
-            <p className="stat-value" style={{ fontSize: '1.2rem' }}>{user.role_label}</p>
-            <p className="stat-hint">{user.email}</p>
+            <p className="stat-label">Rendez-vous aujourd’hui</p>
+            <p className="stat-value">{stats ? stats.appointments_today : '—'}</p>
+            <p className="stat-hint">Hors annulations</p>
           </article>
           <article className="card">
-            <p className="stat-label">Permissions actives</p>
-            <p className="stat-value">{permissions.includes('*') ? 'Toutes' : permissions.length}</p>
-            <p className="stat-hint">Contrôlées côté serveur (RBAC)</p>
+            <p className="stat-label">À venir</p>
+            <p className="stat-value">{stats ? stats.upcoming_appointments : '—'}</p>
+            <p className="stat-hint">Prévus ou confirmés</p>
           </article>
           <article className="card">
-            <p className="stat-label">Équipe de l’espace</p>
-            <p className="stat-value">{users ? users.length : '—'}</p>
-            <p className="stat-hint">{users ? 'Comptes de votre organisation uniquement' : 'Non visible avec votre rôle'}</p>
+            <p className="stat-label">Praticiens</p>
+            <p className="stat-value">{stats ? stats.practitioners_total : '—'}</p>
+            <p className="stat-hint">Comptes praticien actifs</p>
           </article>
         </section>
 
         <section className="modules-grid" aria-label="Modules">
-          {MODULES.map((module) => (
-            <article className="card module-card" key={module.title}>
-              <span className="badge">{module.detail}</span>
-              <h2>{module.title}</h2>
-              <p className="stat-hint">{module.text}</p>
+          <Link href="/patients" className="module-link">
+            <article className="card module-card">
+              <span className="badge badge-live">Disponible</span>
+              <h2>Patients</h2>
+              <p className="stat-hint">Créer, rechercher et modifier les dossiers patients.</p>
             </article>
-          ))}
+          </Link>
+          <Link href="/appointments" className="module-link">
+            <article className="card module-card">
+              <span className="badge badge-live">Disponible</span>
+              <h2>Rendez-vous</h2>
+              <p className="stat-hint">Agenda, confirmations et suivi des consultations.</p>
+            </article>
+          </Link>
+          <article className="card module-card">
+            <span className="badge">Phase C</span>
+            <h2>Facturation & paiements</h2>
+            <p className="stat-hint">Factures, Mobile Money (FedaPay/KKiaPay) et reçus PDF.</p>
+          </article>
         </section>
 
         <section className="card" aria-label="Équipe">
           <h2>Équipe de votre organisation</h2>
           {users ? (
-            <table>
-              <thead>
-                <tr>
-                  <th>Nom</th>
-                  <th>Email</th>
-                  <th>Rôle</th>
-                  <th>Statut</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((member) => (
-                  <tr key={member.id}>
-                    <td>{member.name}</td>
-                    <td>{member.email}</td>
-                    <td>
-                      <span className="role-pill">{member.role_label}</span>
-                    </td>
-                    <td>{member.is_active ? 'Actif' : 'Inactif'}</td>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Statut</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {users.map((member) => (
+                    <tr key={member.id}>
+                      <td>{member.name}</td>
+                      <td>{member.email}</td>
+                      <td>
+                        <span className="role-pill">{member.role_label}</span>
+                      </td>
+                      <td>{member.is_active ? 'Actif' : 'Inactif'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : (
             <p className="stat-hint">
               Votre rôle ({user.role_label}) n’inclut pas la permission <code>users.view</code> : la liste de

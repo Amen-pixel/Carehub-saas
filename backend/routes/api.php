@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AppointmentController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,5 +23,10 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware('jwt')->group(function () {
         Route::get('/users', [UserController::class, 'index']);
+        Route::get('/practitioners', [UserController::class, 'practitioners']);
+        Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
+
+        Route::apiResource('/patients', PatientController::class);
+        Route::apiResource('/appointments', AppointmentController::class);
     });
 });

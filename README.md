@@ -65,7 +65,11 @@ automatiquement.
   - **Détection de réutilisation** : si un ancien refresh token est
     réutilisé, toutes les sessions de l'utilisateur sont révoquées
 - **Docker Compose** : une commande lance les 3 services
-- **Tests** : 11 tests PHPUnit (auth, rotation, isolation, RBAC) — voir ci-dessous
+- **Phase B — Patients & rendez-vous** : dossiers patients (recherche, CRUD
+  tenant-scopé), agenda filtré par date/praticien/statut, **anti-chevauchement**
+  praticien/patient, workflow de statuts (`scheduled → confirmed → completed`,
+  `no_show`, annulation conservant l'historique), statistiques dashboard scopées tenant
+- **Tests** : 17 tests PHPUnit (auth, rotation, isolation, RBAC, patients, rendez-vous) — voir ci-dessous
 
 ## Tests
 
@@ -88,7 +92,7 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue ces vérifications
 ## Roadmap
 
 - [x] **Phase A** — Docker, auth JWT + refresh HttpOnly, multi-tenancy, RBAC, dashboard
-- [ ] **Phase B** — Patients, praticiens, rendez-vous (agenda, statuts)
+- [x] **Phase B** — Patients, praticiens, rendez-vous (agenda, statuts)
 - [ ] **Phase C** — Factures, paiements FedaPay/KKiaPay (webhooks signés et
       idempotents), reçus PDF
 - [ ] **Phase D** — Déploiement en ligne (Render/Railway) avec compte démo
