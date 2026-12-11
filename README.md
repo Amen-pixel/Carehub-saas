@@ -1,5 +1,8 @@
 # CareHub — SaaS multi-tenant de gestion de clinique
 
+**▶️ Démo en ligne : https://carehub-web.onrender.com** (compte démo en un clic sur la page de connexion)
+API : https://carehub-api-kf4d.onrender.com/api/v1/health
+
 Plateforme **SaaS B2B multi-tenant** permettant à chaque clinique ou cabinet
 médical de créer son espace isolé pour gérer ses patients, ses rendez-vous,
 sa facturation et ses paiements locaux (Mobile Money).
@@ -105,7 +108,8 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue ces vérifications
       propres clés **sandbox** via `FEDAPAY_*` / `KKIAPAY_*` dans `backend/.env`
       (voir `backend/.env.example`), puis valider avec les formats réels des
       prestataires avant la production.
-- [ ] **Phase D** — Déploiement en ligne (Render/Railway) avec compte démo
+- [x] **Phase D** — Déploiement en ligne (Render, blueprint `render.yaml`) avec
+      compte de démonstration en un clic ; CI GitHub Actions verte à chaque push
 
 ## Sécurité — notes
 
