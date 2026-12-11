@@ -169,3 +169,71 @@ select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
 .inv-status-partially_paid { background: #ffedd5; color: #9a3412; }
 .inv-status-paid { background: #dcfce7; color: #166534; }
 .inv-status-cancelled { background: #fee2e2; color: #991b1b; }
+
+/* ═══════════ Refonte couleurs vives (2026) — palette pure et foncée ═══════════ */
+body {
+  background:
+    radial-gradient(900px 480px at 100% -5%, rgba(167, 139, 250, .22), transparent 60%),
+    radial-gradient(760px 440px at -8% 108%, rgba(45, 212, 191, .2), transparent 60%),
+    linear-gradient(135deg, #eef2ff 0%, #f0fdfa 48%, #fff7ed 100%);
+  background-attachment: fixed;
+}
+/* Barre supérieure sombre et colorée */
+.topbar {
+  background: linear-gradient(92deg, #1e1b4b 0%, #134e4a 58%, #0f766e 100%);
+  border-bottom: 3px solid #f59e0b; color: #fff;
+}
+.topbar .brand { color: #fff; }
+.topbar .brand span { color: #5eead4; }
+.topbar .session-info { color: rgba(255,255,255,.82); }
+.nav-links a { color: rgba(255,255,255,.88); }
+.nav-links a:hover { color: #fbbf24; }
+.topbar .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); color: #fff; }
+/* Cartes et panneaux */
+.card { border-color: #ddd6fe; box-shadow: 0 6px 24px rgba(79, 70, 229, .1), 0 1px 3px rgba(15, 23, 42, .07); }
+.modules-grid .module-card { border-top-width: 5px; }
+.modules-grid .module-link:nth-child(1) .module-card { border-top-color: #0284c7; background: linear-gradient(180deg, #f0f9ff, #fff 55%); }
+.modules-grid .module-link:nth-child(2) .module-card { border-top-color: #d97706; background: linear-gradient(180deg, #fffbeb, #fff 55%); }
+.modules-grid .module-link:nth-child(3) .module-card { border-top-color: #7c3aed; background: linear-gradient(180deg, #f5f3ff, #fff 55%); }
+/* Statistiques : une couleur franche par indicateur */
+.stats-grid .card:nth-child(1) .stat-value { color: #6d28d9; }
+.stats-grid .card:nth-child(2) .stat-value { color: #047857; }
+.stats-grid .card:nth-child(3) .stat-value { color: #e11d48; }
+.stats-grid .card:nth-child(4) .stat-value { color: #0369a1; }
+.stat-value.value-positive { color: #059669; }
+.stat-value.value-negative { color: #dc2626; }
+/* Boutons primaires en dégradé */
+.btn-primary, .btn-primary-inline {
+  background: linear-gradient(92deg, #4f46e5, #0d9488); border-color: transparent; color: #fff;
+}
+.btn-primary:hover, .btn-primary-inline:hover { background: linear-gradient(92deg, #4338ca, #0f766e); }
+.btn-demo { background: linear-gradient(92deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
+.btn-demo:hover { background: linear-gradient(92deg, #d97706, #c2410c); }
+/* En-têtes de tableaux sombres */
+th { background: #312e81; color: #fff; }
+td { border-bottom-color: #e0e7ff; }
+.role-pill { background: linear-gradient(92deg, #6d28d9, #0d9488); color: #fff; }
+/* Page de connexion : fond dégradé profond et multicolore */
+.auth-page {
+  background:
+    radial-gradient(700px 420px at 12% 8%, rgba(217, 70, 239, .4), transparent 60%),
+    radial-gradient(700px 440px at 92% 92%, rgba(245, 158, 11, .35), transparent 60%),
+    linear-gradient(135deg, #1e1b4b 0%, #134e4a 58%, #7c2d12 130%);
+}
+.auth-card { border-top: 6px solid #0f766e; box-shadow: 0 28px 70px rgba(2, 6, 23, .5); }
+.auth-card h1 .logo-accent {
+  background: linear-gradient(92deg, #0f766e, #d97706);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+input:focus, select:focus { outline-color: #7c3aed; border-color: #7c3aed; }
+/* Pilules de statut renforcées */
+.status-confirmed { background: #0284c7; color: #fff; }
+.status-completed { background: #059669; color: #fff; }
+.status-scheduled { background: #f59e0b; color: #fff; }
+.status-no_show { background: #ea580c; color: #fff; }
+.status-cancelled { background: #e11d48; color: #fff; }
+.inv-status-issued { background: #f59e0b; color: #fff; }
+.inv-status-partially_paid { background: #ea580c; color: #fff; }
+.inv-status-paid { background: #059669; color: #fff; }
+.inv-status-cancelled { background: #e11d48; color: #fff; }
+.badge-live { background: #dcfce7 !important; color: #166534 !important; }
