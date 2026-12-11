@@ -64,6 +64,11 @@ services:
           name: carehub-api
           type: web
           property: hostport
+      - key: BACKEND_PUBLIC_URL
+        fromService:
+          name: carehub-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: NEXT_PUBLIC_API_URL
         value: ""
 
