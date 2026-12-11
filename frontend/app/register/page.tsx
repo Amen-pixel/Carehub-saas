@@ -37,6 +37,9 @@ export default function RegisterPage() {
   return (
     <main className="auth-page">
       <div className="auth-card">
+        <Link href="/" className="back-home">
+          ← Retour à l’accueil
+        </Link>
         <h1>Care<span className="logo-accent">Hub</span></h1>
         <p className="auth-subtitle">Créez l’espace de votre clinique et votre compte administrateur.</p>
 

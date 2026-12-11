@@ -39,6 +39,12 @@ a { color: var(--teal); font-weight: 600; }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
 }
 .auth-card h1 { margin: 0 0 6px; font-size: 1.9rem; }
+.back-home {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--teal); font-weight: 700; font-size: .92rem;
+  text-decoration: none; margin-bottom: 18px;
+}
+.back-home:hover { text-decoration: underline; }
 .auth-card h1 .logo-accent { color: var(--teal); }
 .auth-subtitle { color: var(--muted); margin: 0 0 24px; }
 
