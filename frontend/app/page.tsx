@@ -1,4 +1,5 @@
 import './landing.css';
+import ThemeToggle from '@/components/ThemeToggle';
 
 /* Icônes SVG inline (style « traits », cohérent avec un produit SaaS) */
 function Icon({ children }: { children: React.ReactNode }) {
@@ -128,6 +129,7 @@ export default function LandingPage() {
             <a href="#demo">Démo</a>
           </nav>
           <div className="landing-nav-actions">
+            <ThemeToggle className="landing-btn landing-btn-outline-dark landing-btn-small" />
             <a className="landing-btn landing-btn-outline-dark landing-btn-small" href="/login">
               Se connecter
             </a>

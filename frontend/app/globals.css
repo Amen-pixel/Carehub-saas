@@ -1,16 +1,74 @@
 * { box-sizing: border-box; }
 
 :root {
-  --teal: #0f766e;
-  --teal-dark: #115e59;
-  --bg: #f0fdfa;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #ccfbf1;
-  --error-bg: #fef2f2;
-  --error-text: #991b1b;
+  /* Design system 60-30-10 — Mode clair */
+  --bg-main: #F4F6FA;
+  --bg-card: #FFFFFF;
+  --bg: var(--bg-main);
+  --card: var(--bg-card);
+  --border: #E2E8F0;
+  --text-main: #0F172A;
+  --text-secondary: #475569;
+  --text: var(--text-main);
+  --muted: var(--text-secondary);
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --primary-soft: #EEF2FF;
+  --primary-text: #FFFFFF;
+  --accent-money: #10B981;
+  --accent-money-hover: #059669;
+  /* Alias historiques encore utilisés par les composants existants */
+  --teal: #10B981;
+  --teal-dark: #059669;
+  --primary-dark: #4338CA;
+  --income: #059669;
+  --expense: #DC2626;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --error-bg: #FEF2F2;
+  --error-text: #991B1B;
+  /* Badges métier — Mode clair */
+  --success-bg: #DCFCE7;
+  --success-text: #15803D;
+  --warning-bg: #FEF3C7;
+  --warning-text: #B45309;
+  --danger-bg: #FEE2E2;
+  --danger-text: #B91C1C;
+  --input-bg: #FFFFFF;
   --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="dark"] {
+  /* Design system 60-30-10 — Mode sombre (ardoise nuit, jamais noir pur) */
+  --bg-main: #0B0F19;
+  --bg-card: #131A2A;
+  --bg: var(--bg-main);
+  --card: var(--bg-card);
+  --border: #1E293B;
+  --text-main: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text: var(--text-main);
+  --muted: var(--text-secondary);
+  --primary: #818CF8;
+  --primary-hover: #A5B4FC;
+  --primary-soft: rgba(79, 70, 229, 0.2);
+  --primary-text: #0B0F19;
+  --accent-money: #10B981;
+  --accent-money-hover: #34D399;
+  --teal: #34D399;
+  --teal-dark: #10B981;
+  --primary-dark: #A5B4FC;
+  --error-bg: #450A0A;
+  --error-text: #FCA5A5;
+  --success-bg: #064E3B;
+  --success-text: #34D399;
+  --warning-bg: #78350F;
+  --warning-text: #FBBF24;
+  --danger-bg: #7F1D1D;
+  --danger-text: #F87171;
+  --input-bg: #131A2A;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 body {
@@ -236,4 +294,62 @@ input:focus, select:focus { outline-color: #7c3aed; border-color: #7c3aed; }
 .inv-status-partially_paid { background: #ea580c; color: #fff; }
 .inv-status-paid { background: #059669; color: #fff; }
 .inv-status-cancelled { background: #e11d48; color: #fff; }
+
+/* ═══════════ Design system 60-30-10 (Alan/Linear) — prime sur les styles précédents ═══════════ */
+body { background: var(--bg-main); }
+a { color: var(--primary); }
+.topbar { background: var(--bg-card); color: var(--text-main); border-bottom: 1px solid var(--border); }
+.topbar .brand { color: var(--text-main); }
+.topbar .brand span { color: var(--primary); }
+.topbar .session-info { color: var(--text-secondary); }
+.nav-links a { color: var(--text-secondary); }
+.nav-links a:hover { color: var(--primary); }
+.topbar .btn { background: transparent; border-color: var(--border); color: var(--text-main); }
+.topbar .btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+.card { background: var(--bg-card); border-color: var(--border); box-shadow: var(--shadow); }
+input, select, textarea { background: var(--input-bg); color: var(--text-main); border-color: var(--border); }
+input:focus, select:focus { outline-color: var(--primary); border-color: var(--primary); }
+select { background-color: var(--input-bg); }
+
+.btn { background: var(--bg-card); color: var(--text-main); border-color: var(--border); }
+.btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-primary, .btn-primary-inline { background: var(--primary); border-color: transparent; color: var(--primary-text); }
+.btn-primary:hover, .btn-primary-inline:hover { background: var(--primary-hover); }
+.btn-money { background: var(--accent-money); border-color: transparent; color: #fff; }
+.btn-money:hover { background: var(--accent-money-hover); }
+[data-theme="dark"] .btn-money { color: #0B0F19; }
+.btn-demo { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.btn-demo:hover { background: var(--primary); color: var(--primary-text); }
+
+th { background: var(--primary-soft); color: var(--primary); border-bottom-color: var(--border); }
+td { border-bottom-color: var(--border); }
+.role-pill { background: var(--primary-soft); color: var(--primary); }
+.module-card .badge { background: var(--warning-bg); color: var(--warning-text); }
+.badge-live { background: var(--success-bg) !important; color: var(--success-text) !important; }
+
+.stats-grid .card:nth-child(1) .stat-value,
+.stats-grid .card:nth-child(2) .stat-value,
+.stats-grid .card:nth-child(3) .stat-value,
+.stats-grid .card:nth-child(4) .stat-value { color: var(--text-main); }
+.modules-grid .module-link:nth-child(1) .module-card,
+.modules-grid .module-link:nth-child(2) .module-card,
+.modules-grid .module-link:nth-child(3) .module-card { border-top-color: var(--border); background: var(--bg-card); }
+
+.status-scheduled, .inv-status-issued,
+.status-no_show, .inv-status-partially_paid { background: var(--warning-bg); color: var(--warning-text); }
+.status-confirmed, .status-completed, .inv-status-paid { background: var(--success-bg); color: var(--success-text); }
+.status-cancelled, .inv-status-cancelled { background: var(--danger-bg); color: var(--danger-text); }
+
+.auth-page { background: var(--bg-main); }
+.auth-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 6px solid var(--primary); }
+.auth-card h1 .logo-accent {
+  background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--primary);
+}
+.back-home { color: var(--primary); }
+.feedback-success { background: var(--success-bg); color: var(--success-text); border-color: transparent; }
+.demo-box { background: var(--primary-soft); border-color: var(--border); color: var(--text-secondary); }
+.form-error { background: var(--danger-bg); color: var(--danger-text); border-color: transparent; }
+.progress-track { background: var(--border); }
 .badge-live { background: #dcfce7 !important; color: #166534 !important; }

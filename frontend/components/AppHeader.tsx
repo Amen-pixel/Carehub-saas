@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface Props {
   organizationName: string | null;
@@ -38,6 +39,7 @@ export default function AppHeader({ organizationName, roleLabel }: Props) {
         <span className="session-info">
           {organizationName} — {roleLabel}
         </span>
+        <ThemeToggle />
         <button type="button" className="btn" onClick={logout}>
           Se déconnecter
         </button>

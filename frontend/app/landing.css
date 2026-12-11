@@ -233,3 +233,52 @@
 .cta-final { background: linear-gradient(120deg, #4f46e5 0%, #9333ea 48%, #0d9488 100%); }
 .landing-footer { background: linear-gradient(120deg, #1e1b4b, #042f2e); }
 .step-number { background: linear-gradient(140deg, #4f46e5, #0d9488); }
+
+/* ═══════════ Design system 60-30-10 — landing alignée (prime sur les styles précédents) ═══════════ */
+.landing { background: var(--bg-main); color: var(--text-main); }
+.landing-nav { background: var(--bg-card); border-bottom: 1px solid var(--border); }
+.landing-brand { color: var(--text-main); }
+.landing-brand span { color: var(--primary); }
+.landing-nav-links a { color: var(--text-secondary); }
+.landing-nav-links a:hover { color: var(--primary); }
+.hero { background: linear-gradient(135deg, #0B0F19 0%, #1E1B4B 52%, #134E4A 115%); }
+.hero h1 .accent {
+  background: linear-gradient(92deg, #34D399, #818CF8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.landing-btn-primary { background: var(--primary); color: var(--primary-text); box-shadow: none; }
+.landing-btn-primary:hover { background: var(--primary-hover); }
+.landing-btn-light { background: #fff; color: #1E1B4B; }
+.landing-btn-outline-dark { background: var(--bg-card); color: var(--text-main); border-color: var(--border); }
+.trust-strip { background: var(--bg-main); border-bottom: 1px solid var(--border); }
+.trust-strip p { color: var(--text-secondary); }
+.trust-chips span { background: var(--bg-card); color: var(--text-secondary); }
+.trust-chips span:nth-child(1), .trust-chips span:nth-child(2), .trust-chips span:nth-child(3),
+.trust-chips span:nth-child(4), .trust-chips span:nth-child(5), .trust-chips span:nth-child(6) {
+  background: var(--bg-card); border-color: var(--border); color: var(--text-secondary);
+}
+.landing-section-alt { background: var(--bg-main); }
+.feature-card { background: var(--bg-card); border-color: var(--border); }
+.features-grid .feature-card:nth-child(1),
+.features-grid .feature-card:nth-child(2),
+.features-grid .feature-card:nth-child(3),
+.features-grid .feature-card:nth-child(4),
+.features-grid .feature-card:nth-child(5),
+.features-grid .feature-card:nth-child(6) { border-top: 1px solid var(--border); }
+.features-grid .feature-card:nth-child(1) .feature-icon,
+.features-grid .feature-card:nth-child(2) .feature-icon,
+.features-grid .feature-card:nth-child(3) .feature-icon,
+.features-grid .feature-card:nth-child(5) .feature-icon,
+.features-grid .feature-card:nth-child(6) .feature-icon { background: var(--primary-soft); color: var(--primary); }
+.features-grid .feature-card:nth-child(4) .feature-icon { background: var(--success-bg); color: var(--success-text); }
+.role-card { background: var(--bg-card); border-color: var(--border); }
+.role-card.featured { background: linear-gradient(150deg, #1E1B4B, #134E4A); }
+.security { background: linear-gradient(140deg, #0B0F19, #1E1B4B 70%); }
+.demo-box { background: var(--bg-card); border-color: var(--border); }
+.demo-account { background: var(--bg-main); border-color: var(--border); }
+.demo-account strong { color: var(--primary); }
+.demo-account code { color: var(--text-secondary); }
+.faq-list details { background: var(--bg-card); border-color: var(--border); }
+.cta-final { background: linear-gradient(120deg, #312E81, #134E4A); }
+.landing-footer { background: #0B0F19; }
+.step-number { background: var(--primary); color: var(--primary-text); }

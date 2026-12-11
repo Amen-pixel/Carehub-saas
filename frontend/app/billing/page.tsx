@@ -332,7 +332,7 @@ export default function BillingPage() {
                 )}
               </div>
               <div className="form-actions">
-                <button type="submit" className="btn btn-primary-inline">
+                <button type="submit" className="btn btn-money">
                   {provider === 'mock' ? 'Simuler le paiement' : 'Initier le paiement'}
                 </button>
                 <button type="button" className="btn" onClick={() => setPayingInvoiceId(null)}>
@@ -388,7 +388,7 @@ export default function BillingPage() {
                             Reçu PDF
                           </a>
                           {canPay && invoice.remaining_xof > 0 && invoice.status !== 'cancelled' && (
-                            <button type="button" className="btn btn-small btn-primary-inline" onClick={() => startPayment(invoice)}>
+                            <button type="button" className="btn btn-small btn-money" onClick={() => startPayment(invoice)}>
                               Encaisser
                             </button>
                           )}
