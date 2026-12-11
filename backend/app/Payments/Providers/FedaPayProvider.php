@@ -35,25 +35,35 @@ class FedaPayProvider implements PaymentProvider
 
         $baseUrl = rtrim((string) config('payments.fedapay.base_url'), '/');
         $patient = $invoice->patient;
+        $environment = (string) config('payments.fedapay.environment', 'sandbox');
 
+        $callbackUrl = config('payments.frontend_return_url')
+            .'?invoice='.$invoice->id.'&payment='.$payment->id;
+
+        // Étape 1 : création de la transaction.
+        // NB : phone_number est un OBJET {number, country} dans l'API FedaPay —
+        // lui envoyer une chaîne provoque un 500 côté sandbox (vérifié en démo).
         $response = Http::withToken($secret)
-            ->withHeaders(['X-FedaPay-Schema' => (string) config('payments.fedapay.environment', 'sandbox')])
+            ->withHeaders(['X-FedaPay-Schema' => $environment])
             ->acceptJson()
             ->post("{$baseUrl}/v1/transactions", [
                 'amount' => (int) $payment->amount_xof,
                 'currency' => ['iso' => 'XOF'],
                 'description' => "CareHub — Facture {$invoice->number}",
-                'callback_url' => config('payments.frontend_return_url'),
+                'callback_url' => $callbackUrl,
                 'customer' => [
                     'email' => $patient?->email ?: 'patient@carehub.demo',
                     'firstname' => $patient?->first_name ?? 'Patient',
                     'lastname' => $patient?->last_name ?? 'CareHub',
-                    'phone_number' => $payment->phone_number ?: $patient?->phone,
+                    'phone_number' => [
+                        'number' => $this->normalizePhone($payment->phone_number ?: $patient?->phone),
+                        'country' => 'bj',
+                    ],
                 ],
                 'metadata' => [
-                    'invoice_id' => $invoice->id,
-                    'payment_id' => $payment->id,
-                    'organization_id' => $invoice->organization_id,
+                    'invoice_id' => (string) $invoice->id,
+                    'payment_id' => (string) $payment->id,
+                    'organization_id' => (string) $invoice->organization_id,
                 ],
             ]);
 
@@ -67,12 +77,56 @@ class FedaPayProvider implements PaymentProvider
             throw new RuntimeException('Réponse FedaPay inattendue (référence absente).');
         }
 
+        // Étape 2 : génération du token + URL de la page de paiement hébergée.
+        $tokenResponse = Http::withToken($secret)
+            ->withHeaders(['X-FedaPay-Schema' => $environment])
+            ->acceptJson()
+            ->post("{$baseUrl}/v1/transactions/{$transactionId}/token");
+
+        if (! $tokenResponse->successful()) {
+            throw new RuntimeException('FedaPay a refusé la génération du lien de paiement : '.$tokenResponse->body());
+        }
+
+        $tokenData = $tokenResponse->json('data') ?? $tokenResponse->json() ?? [];
+        $paymentUrl = $tokenData['url'] ?? $tokenResponse->json('url') ?? $data['url'] ?? null;
+
         return [
             'provider_transaction_id' => (string) $transactionId,
-            'payment_url' => $data['url'] ?? $data['payment_url'] ?? $data['transaction']['url'] ?? null,
+            'payment_url' => $paymentUrl !== null ? (string) $paymentUrl : null,
             'status' => Payment::STATUS_PENDING,
-            'raw' => is_array($data) ? $data : [],
+            'raw' => [
+                'transaction' => is_array($data) ? $data : [],
+                'token' => is_array($tokenData) ? $tokenData : [],
+            ],
         ];
+    }
+
+    /**
+     * Normalise un numéro béninois vers le format international attendu par FedaPay :
+     * « +229 01 95 31 71 89 » (saisie locale) → « +2290195317189 » ;
+     * « 66000001 » (numéro de test sandbox) → « +22966000001 » ;
+     * « 01 95 31 71 89 » (national avec préfixe) → « +229195317189 » (tronc « 0 » retiré).
+     */
+    private function normalizePhone(?string $raw): string
+    {
+        $raw = trim((string) $raw);
+        $hasPlus = str_starts_with($raw, '+');
+        $digits = preg_replace('/\D+/', '', $raw) ?? '';
+
+        if ($digits === '') {
+            return '+22900000000';
+        }
+        if ($hasPlus) {
+            return '+'.$digits;
+        }
+        if (str_starts_with($digits, '229') && strlen($digits) > 8) {
+            return '+'.$digits;
+        }
+        if (str_starts_with($digits, '0')) {
+            return '+229'.substr($digits, 1);
+        }
+
+        return '+229'.$digits;
     }
 
     public function verifySignature(Request $request): bool

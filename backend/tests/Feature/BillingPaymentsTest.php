@@ -165,8 +165,11 @@ class BillingPaymentsTest extends TestCase
     {
         config(['payments.fedapay.secret_key' => 'sk_sandbox_test']);
         Http::fake([
+            'sandbox-api.fedapay.com/v1/transactions/*/token' => Http::response([
+                'data' => ['token' => 'tok_999', 'url' => 'https://checkout.fedapay.com/pay/999'],
+            ], 200),
             'sandbox-api.fedapay.com/*' => Http::response([
-                'data' => ['id' => 999, 'url' => 'https://checkout.fedapay.com/pay/999'],
+                'data' => ['id' => 999],
             ], 200),
         ]);
 
@@ -176,11 +179,22 @@ class BillingPaymentsTest extends TestCase
             ->postJson("/api/v1/invoices/{$invoice->id}/payments", [
                 'amount_xof' => 15000,
                 'provider' => 'fedapay',
+                'phone_number' => '66 00 00 01',
             ])
             ->assertCreated()
             ->assertJsonPath('data.status', 'pending')
             ->assertJsonPath('data.provider_transaction_id', '999')
             ->assertJsonPath('data.provider_payment_url', 'https://checkout.fedapay.com/pay/999');
+
+        // Le numéro est envoyé à FedaPay sous forme d'objet {number, country} normalisé.
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://sandbox-api.fedapay.com/v1/transactions'
+                && ($request['customer']['phone_number'] ?? null) === [
+                    'number' => '+22966000001',
+                    'country' => 'bj',
+                ]
+                && str_contains((string) ($request['callback_url'] ?? ''), 'invoice=');
+        });
 
         $this->assertDatabaseHas('payments', [
             'invoice_id' => $invoice->id,
