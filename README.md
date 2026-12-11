@@ -3,6 +3,16 @@
 **▶️ Démo en ligne : https://carehub-web.onrender.com** (compte démo en un clic sur la page de connexion)
 API : https://carehub-api-kf4d.onrender.com/api/v1/health
 
+## Aperçu
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Tableau de bord CareHub : statistiques, rendez-vous du jour, reste à recouvrer et équipe" width="900">
+</p>
+
+La page publique présente toutes les fonctionnalités avant connexion ; la démo
+complète (patients, rendez-vous, facturation et paiements simulés) est
+accessible en un clic depuis cette page.
+
 Plateforme **SaaS B2B multi-tenant** permettant à chaque clinique ou cabinet
 médical de créer son espace isolé pour gérer ses patients, ses rendez-vous,
 sa facturation et ses paiements locaux (Mobile Money).
