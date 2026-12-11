@@ -79,17 +79,20 @@ automatiquement.
     réutilisé, toutes les sessions de l'utilisateur sont révoquées
 - **Docker Compose** : une commande lance les 3 services
 
-  ## Phase B — Patients & rendez-vous** : dossiers patients (recherche, CRUD
-  tenant-scopé), agenda filtré par date/praticien/statut, **anti-chevauchement**
-  praticien/patient, workflow de statuts (`scheduled → confirmed → completed`,
-  `no_show`, annulation conservant l'historique), statistiques dashboard scopées tenant
+### Phase B — Patients & rendez-vous
 
-  ## Phase C — Facturation & paiements** : factures multi-lignes numérotées par
-  organisation (montants en FCFA), encaissements partiels/totaux via une
-  interface prestataire commune — **démo simulée** intégrée, **FedaPay** (page
-  hébergée) et **KKiaPay** (vérification serveur) branchables avec des clés
-  sandbox — **webhooks signés** (HMAC), **idempotents** et journalisés,
-  **reçus PDF** générés côté serveur
+Dossiers patients (recherche, CRUD tenant-scopé), agenda filtré par
+date/praticien/statut, **anti-chevauchement** praticien/patient, workflow de
+statuts (`scheduled → confirmed → completed`, `no_show`, annulation conservant
+l'historique), statistiques dashboard scopées tenant.
+
+### Phase C — Facturation & paiements
+
+Factures multi-lignes numérotées par organisation (montants en FCFA),
+encaissements partiels/totaux via une interface prestataire commune —
+**démo simulée** intégrée, **FedaPay** (page hébergée) et **KKiaPay**
+(vérification serveur) branchables avec des clés sandbox — **webhooks signés**
+(HMAC), **idempotents** et journalisés, **reçus PDF** générés côté serveur.
 - **Tests** : 24 tests PHPUnit (auth, rotation, isolation, RBAC, patients,
   rendez-vous, factures, webhooks) — voir ci-dessous
 
