@@ -166,11 +166,13 @@ class BillingPaymentsTest extends TestCase
         config(['payments.fedapay.secret_key' => 'sk_sandbox_test']);
         Http::fake([
             'sandbox-api.fedapay.com/v1/transactions/*/token' => Http::response([
-                'data' => ['token' => 'tok_999', 'url' => 'https://checkout.fedapay.com/pay/999'],
+                'token' => 'tok_999',
+                'url' => 'https://checkout.fedapay.com/pay/999',
             ], 200),
             'sandbox-api.fedapay.com/*' => Http::response([
-                'data' => ['id' => 999],
-            ], 200),
+                // Forme imbriquée volontaire : le parseur doit retrouver l'id partout.
+                'data' => ['attributes' => ['id' => 999, 'status' => 'pending']],
+            ], 201),
         ]);
 
         $invoice = $this->makeInvoice(15000);

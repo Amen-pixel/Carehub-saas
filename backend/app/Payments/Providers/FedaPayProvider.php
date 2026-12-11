@@ -60,7 +60,8 @@ class FedaPayProvider implements PaymentProvider
                         'country' => 'bj',
                     ],
                 ],
-                'metadata' => [
+                'merchant_reference' => "carehub-invoice-{$invoice->id}-payment-{$payment->id}",
+                'custom_metadata' => [
                     'invoice_id' => (string) $invoice->id,
                     'payment_id' => (string) $payment->id,
                     'organization_id' => (string) $invoice->organization_id,
@@ -71,10 +72,13 @@ class FedaPayProvider implements PaymentProvider
             throw new RuntimeException('FedaPay a refusé la transaction : '.$response->body());
         }
 
-        $data = $response->json('data') ?? $response->json() ?? [];
-        $transactionId = $data['id'] ?? $data['transaction']['id'] ?? null;
+        $data = $response->json() ?? [];
+        $transactionId = is_array($data) ? $this->extractTransactionId($data) : null;
         if ($transactionId === null) {
-            throw new RuntimeException('Réponse FedaPay inattendue (référence absente).');
+            throw new RuntimeException(
+                'Réponse FedaPay inattendue (référence absente) : '
+                .mb_substr((string) $response->body(), 0, 300)
+            );
         }
 
         // Étape 2 : génération du token + URL de la page de paiement hébergée.
@@ -87,8 +91,8 @@ class FedaPayProvider implements PaymentProvider
             throw new RuntimeException('FedaPay a refusé la génération du lien de paiement : '.$tokenResponse->body());
         }
 
-        $tokenData = $tokenResponse->json('data') ?? $tokenResponse->json() ?? [];
-        $paymentUrl = $tokenData['url'] ?? $tokenResponse->json('url') ?? $data['url'] ?? null;
+        $tokenData = $tokenResponse->json() ?? [];
+        $paymentUrl = is_array($tokenData) ? $this->extractPaymentUrl($tokenData) : null;
 
         return [
             'provider_transaction_id' => (string) $transactionId,
@@ -99,6 +103,49 @@ class FedaPayProvider implements PaymentProvider
                 'token' => is_array($tokenData) ? $tokenData : [],
             ],
         ];
+    }
+
+    /**
+     * Cherche l'identifiant de transaction dans les différentes formes de
+     * réponse possibles (plate, enveloppe « data », imbriquée, liste…),
+     * en ignorant les sous-arbres « customer » (leur id n'est pas celui de la transaction).
+     */
+    private function extractTransactionId(array $payload): ?string
+    {
+        $direct = $payload['id'] ?? $payload['transaction_id'] ?? null;
+        if (is_int($direct) || (is_string($direct) && is_numeric($direct))) {
+            return (string) $direct;
+        }
+
+        foreach ($payload as $key => $value) {
+            if ($key === 'customer' || ! is_array($value)) {
+                continue;
+            }
+            $found = $this->extractTransactionId($value);
+            if ($found !== null) {
+                return $found;
+            }
+        }
+
+        return null;
+    }
+
+    /** Cherche la première valeur « url » non vide dans une réponse (token, data…). */
+    private function extractPaymentUrl(array $payload): ?string
+    {
+        if (isset($payload['url']) && is_string($payload['url']) && $payload['url'] !== '') {
+            return $payload['url'];
+        }
+        foreach ($payload as $value) {
+            if (is_array($value)) {
+                $found = $this->extractPaymentUrl($value);
+                if ($found !== null) {
+                    return $found;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
