@@ -26,6 +26,8 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware('jwt')->group(function () {
         Route::get('/users', [UserController::class, 'index']);
+        Route::post('/users', [UserController::class, 'store']);
+        Route::patch('/users/{user}', [UserController::class, 'update']);
         Route::get('/practitioners', [UserController::class, 'practitioners']);
         Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
 

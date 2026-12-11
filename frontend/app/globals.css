@@ -153,6 +153,10 @@ select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
 .badge-live { background: #dcfce7 !important; color: #166534 !important; }
 
 /* Facturation (Phase C) */
+.section-head-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.section-head-row h2 { margin: 0; }
+.add-member-form { border: 1px dashed #5eead4; background: #f0fdfa; border-radius: 14px; padding: 18px; margin-bottom: 20px; }
+.add-member-form label { margin-top: 0; }
 .lines-title { margin: 22px 0 8px; font-size: 1rem; }
 .invoice-line { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: end; margin-bottom: 10px; }
 @media (min-width: 760px) { .invoice-line { grid-template-columns: 2fr 0.6fr 1fr auto; } }

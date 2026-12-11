@@ -196,6 +196,10 @@ export const api = {
 
   // Utilisateurs / praticiens
   users: () => request<{ data: OrgUser[] }>('/v1/users'),
+  createUser: (payload: { name: string; email: string; password: string; role: string }) =>
+    post<{ data: OrgUser }>('/v1/users', payload),
+  updateUser: (id: number, payload: Partial<{ name: string; role: string; is_active: boolean }>) =>
+    patch<{ data: OrgUser }>(`/v1/users/${id}`, payload),
   practitioners: () => request<{ data: Practitioner[] }>('/v1/practitioners'),
 
   // Patients
