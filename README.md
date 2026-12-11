@@ -78,11 +78,13 @@ automatiquement.
   - **Détection de réutilisation** : si un ancien refresh token est
     réutilisé, toutes les sessions de l'utilisateur sont révoquées
 - **Docker Compose** : une commande lance les 3 services
-- **Phase B — Patients & rendez-vous** : dossiers patients (recherche, CRUD
+
+  ## Phase B — Patients & rendez-vous** : dossiers patients (recherche, CRUD
   tenant-scopé), agenda filtré par date/praticien/statut, **anti-chevauchement**
   praticien/patient, workflow de statuts (`scheduled → confirmed → completed`,
   `no_show`, annulation conservant l'historique), statistiques dashboard scopées tenant
-- **Phase C — Facturation & paiements** : factures multi-lignes numérotées par
+
+  ## Phase C — Facturation & paiements** : factures multi-lignes numérotées par
   organisation (montants en FCFA), encaissements partiels/totaux via une
   interface prestataire commune — **démo simulée** intégrée, **FedaPay** (page
   hébergée) et **KKiaPay** (vérification serveur) branchables avec des clés
