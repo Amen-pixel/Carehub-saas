@@ -21,7 +21,7 @@ services:
           name: carehub-api
           type: web
           envVarKey: RENDER_EXTERNAL_URL
-      - key: DATABASE_URL
+      - key: DB_URL
         fromDatabase:
           name: carehub-db
           property: connectionString
@@ -71,4 +71,3 @@ databases:
   - name: carehub-db
     region: frankfurt
     plan: free
-    postgresMajorVersion: "16"

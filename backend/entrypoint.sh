@@ -6,7 +6,12 @@ cd /var/www/html
 # Générer .env depuis les variables d'environnement du conteneur (source unique :
 # le serveur web intégré ne reçoit pas les variables du processus comme l'CLI artisan).
 if [ ! -f .env ]; then
-    env | grep -E '^(APP_NAME|APP_ENV|APP_KEY|APP_DEBUG|APP_URL|LOG_CHANNEL|DB_CONNECTION|DATABASE_URL|DB_HOST|DB_PORT|DB_DATABASE|DB_USERNAME|DB_PASSWORD|SESSION_DRIVER|SESSION_LIFETIME|BROADCAST_CONNECTION|FILESYSTEM_DISK|QUEUE_CONNECTION|CACHE_STORE|JWT_SECRET|JWT_ACCESS_TTL_MINUTES|REFRESH_TOKEN_TTL_DAYS|AUTH_COOKIE_SECURE|AUTH_COOKIE_SAME_SITE|FRONTEND_URL|CAREHUB_SEED_DEMO|PAYMENTS_PROVIDER|FEDAPAY_|KKIAPAY_)=' > .env || cp .env.example .env
+    env | grep -E '^(APP_NAME|APP_ENV|APP_KEY|APP_DEBUG|APP_URL|LOG_CHANNEL|DB_CONNECTION|DB_URL|DATABASE_URL|DB_HOST|DB_PORT|DB_DATABASE|DB_USERNAME|DB_PASSWORD|DB_SSLMODE|SESSION_DRIVER|SESSION_LIFETIME|BROADCAST_CONNECTION|FILESYSTEM_DISK|QUEUE_CONNECTION|CACHE_STORE|JWT_SECRET|JWT_ACCESS_TTL_MINUTES|REFRESH_TOKEN_TTL_DAYS|AUTH_COOKIE_SECURE|AUTH_COOKIE_SAME_SITE|FRONTEND_URL|CAREHUB_SEED_DEMO|PAYMENTS_PROVIDER|FEDAPAY_|KKIAPAY_)=' > .env || cp .env.example .env
+fi
+
+# Diagnostic sans secret : la présence d'une URL de base conditionne la connexion.
+if [ -n "${DB_URL:-}" ] || [ -n "${DATABASE_URL:-}" ]; then
+    echo "[carehub] configuration de la base via URL détectée"
 fi
 
 # Une clé fournie par la plateforme (ex. Render generateValue : base64 256 bits
