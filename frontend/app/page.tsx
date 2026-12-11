@@ -179,7 +179,9 @@ export default function LandingPage() {
                   <span className="browser-url">carehub-web.onrender.com/dashboard</span>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/screenshots/dashboard.png" alt="Tableau de bord CareHub : statistiques de la clinique, modules et équipe" />
+                <img className="shot-light" src="/screenshots/dashboard.png" alt="Tableau de bord CareHub (mode clair) : statistiques de la clinique, modules et équipe" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="shot-dark" src="/screenshots/dashboard-dark.png" alt="Tableau de bord CareHub (mode sombre) : statistiques de la clinique, modules et équipe" />
               </div>
               <div className="float-card float-paid">
                 <span className="float-dot">● Facture payée</span>
@@ -266,7 +268,9 @@ export default function LandingPage() {
                   <span className="browser-url">/billing</span>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/screenshots/billing.png" alt="Écran de facturation CareHub : factures, montants payés et reste à payer, boutons d’encaissement et de reçu PDF" />
+                <img className="shot-light" src="/screenshots/billing.png" alt="Écran de facturation CareHub (mode clair) : factures, montants payés et reste à payer, boutons d’encaissement et de reçu PDF" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="shot-dark" src="/screenshots/billing-dark.png" alt="Écran de facturation CareHub (mode sombre) : factures, montants payés et reste à payer, boutons d’encaissement et de reçu PDF" />
               </div>
             </div>
 
@@ -292,7 +296,9 @@ export default function LandingPage() {
                   <span className="browser-url">/appointments</span>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/screenshots/appointments.png" alt="Écran des rendez-vous CareHub : agenda filtré par date et praticien, actions de confirmation et d’annulation" />
+                <img className="shot-light" src="/screenshots/appointments.png" alt="Écran des rendez-vous CareHub (mode clair) : agenda filtré par date et praticien, actions de confirmation et d’annulation" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="shot-dark" src="/screenshots/appointments-dark.png" alt="Écran des rendez-vous CareHub (mode sombre) : agenda filtré par date et praticien, actions de confirmation et d’annulation" />
               </div>
             </div>
           </div>

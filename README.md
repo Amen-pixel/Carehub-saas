@@ -5,9 +5,16 @@ API : https://carehub-api-kf4d.onrender.com/api/v1/health
 
 ## Aperçu
 
-<p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="Tableau de bord CareHub : statistiques, rendez-vous du jour, reste à recouvrer et équipe" width="900">
-</p>
+Application en **modes clair et sombre** (bascule ☀/☾ dans l'interface, pilotée
+par `next-themes` et les variables CSS du design system 60-30-10) :
+
+| Mode clair | Mode sombre |
+| :---: | :---: |
+| <img src="docs/screenshots/dashboard-light.png" alt="Tableau de bord CareHub en mode clair : statistiques, rendez-vous du jour, reste à recouvrer, équipe et ajout de membre" width="440"> | <img src="docs/screenshots/dashboard-dark.png" alt="Tableau de bord CareHub en mode sombre : statistiques, rendez-vous du jour, reste à recouvrer, équipe et ajout de membre" width="440"> |
+
+| Accueil — mode clair | Accueil — mode sombre |
+| :---: | :---: |
+| <img src="docs/screenshots/landing-light.png" alt="Page de présentation CareHub en mode clair" width="440"> | <img src="docs/screenshots/landing-dark.png" alt="Page de présentation CareHub en mode sombre" width="440"> |
 
 La page publique présente toutes les fonctionnalités avant connexion ; la démo
 complète (patients, rendez-vous, facturation et paiements simulés) est

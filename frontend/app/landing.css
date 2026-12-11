@@ -282,3 +282,8 @@
 .cta-final { background: linear-gradient(120deg, #312E81, #134E4A); }
 .landing-footer { background: #0B0F19; }
 .step-number { background: var(--primary); color: var(--primary-text); }
+
+/* Captures du produit : la variante affichée suit le thème (next-themes) */
+.browser-frame img.shot-dark { display: none; }
+[data-theme="dark"] .browser-frame img.shot-dark { display: block; }
+[data-theme="dark"] .browser-frame img.shot-light { display: none; }
