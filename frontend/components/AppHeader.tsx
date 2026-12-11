@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import ThemeToggle from '@/components/ThemeToggle';
 
@@ -10,8 +10,21 @@ interface Props {
   roleLabel: string;
 }
 
+const NAV_ITEMS = [
+  { href: '/dashboard', label: 'Accueil' },
+  { href: '/patients', label: 'Patients' },
+  { href: '/appointments', label: 'Rendez-vous' },
+  { href: '/billing', label: 'Facturation' },
+] as const;
+
+function isActive(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function AppHeader({ organizationName, roleLabel }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
 
   async function logout() {
     try {
@@ -29,10 +42,19 @@ export default function AppHeader({ organizationName, roleLabel }: Props) {
           Care<span>Hub</span>
         </span>
         <nav className="nav-links" aria-label="Navigation principale">
-          <Link href="/dashboard">Accueil</Link>
-          <Link href="/patients">Patients</Link>
-          <Link href="/appointments">Rendez-vous</Link>
-          <Link href="/billing">Facturation</Link>
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={active ? 'nav-active' : undefined}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
       <div className="topbar-right">

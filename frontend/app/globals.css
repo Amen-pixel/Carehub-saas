@@ -350,6 +350,46 @@ td { border-bottom-color: var(--border); }
 .back-home { color: var(--primary); }
 .feedback-success { background: var(--success-bg); color: var(--success-text); border-color: transparent; }
 .demo-box { background: var(--primary-soft); border-color: var(--border); color: var(--text-secondary); }
+
+/* ── Navigation principale : onglet actif « dansant » ── */
+.nav-links a {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.nav-links a:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+.nav-links a.nav-active {
+  background: linear-gradient(92deg, var(--primary), var(--accent-money));
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, .35);
+  animation: nav-dance .6s ease;
+}
+[data-theme="dark"] .nav-links a.nav-active { color: #0B0F19; }
+.nav-links a.nav-active::after {
+  content: "";
+  position: absolute; left: 50%; bottom: -7px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-money);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+@keyframes nav-dance {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-2.5deg); }
+  55% { transform: translateY(1px) rotate(2deg); }
+  80% { transform: translateY(-2px) rotate(-1deg); }
+  100% { transform: translateY(-1px) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a.nav-active { animation: none; }
+  .nav-links a { transition: none; }
+}
 .form-error { background: var(--danger-bg); color: var(--danger-text); border-color: transparent; }
 .progress-track { background: var(--border); }
 .badge-live { background: #dcfce7 !important; color: #166534 !important; }
