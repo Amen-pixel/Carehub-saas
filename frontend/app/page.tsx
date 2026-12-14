@@ -130,7 +130,7 @@ export default function LandingPage() {
           </nav>
           <div className="landing-nav-actions">
             <ThemeToggle className="landing-btn landing-btn-outline-dark landing-btn-small" />
-            <a className="landing-btn landing-btn-outline-dark landing-btn-small" href="/login">
+            <a className="landing-btn landing-btn-outline-dark landing-btn-small landing-login-link" href="/login">
               Se connecter
             </a>
             <a className="landing-btn landing-btn-primary landing-btn-small" href="/login">
