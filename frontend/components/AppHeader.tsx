@@ -39,6 +39,7 @@ export default function AppHeader({ organizationName, roleLabel }: Props) {
     <header className="topbar">
       <div className="topbar-left">
         <span className="brand">
+          <img src="/logo-icon.png" alt="" className="brand-logo" />
           Care<span>Hub</span>
         </span>
         <nav className="nav-links" aria-label="Navigation principale">

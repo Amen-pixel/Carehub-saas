@@ -33,6 +33,7 @@ export default function LoginPage() {
         <Link href="/" className="back-home">
           ← Retour à l’accueil
         </Link>
+        <img src="/logo-icon.png" alt="Logo CareHub" className="auth-logo" />
         <h1>Care<span className="logo-accent">Hub</span></h1>
         <p className="auth-subtitle">Connectez-vous à l’espace de votre clinique.</p>
 

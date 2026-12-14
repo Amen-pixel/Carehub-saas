@@ -119,6 +119,7 @@ export default function LandingPage() {
       <header className="landing-nav">
         <div className="landing-wrap landing-nav-inner">
           <a className="landing-brand" href="#top">
+            <img src="/logo-icon.png" alt="" className="landing-logo" />
             Care<span>Hub</span>
           </a>
           <nav className="landing-nav-links" aria-label="Navigation de la page de présentation">
@@ -475,6 +476,7 @@ export default function LandingPage() {
       <footer className="landing-footer">
         <div className="landing-wrap footer-inner">
           <a className="landing-brand" href="#top">
+            <img src="/logo-icon.png" alt="" className="landing-logo" />
             Care<span>Hub</span>
           </a>
           <nav className="footer-links" aria-label="Pied de page">

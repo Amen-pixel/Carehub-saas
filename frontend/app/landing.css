@@ -309,3 +309,10 @@
   .landing-nav-actions .landing-btn { padding: 7px 10px; font-size: 0.85rem; }
   .hero h1 { font-size: clamp(1.9rem, 9vw, 2.1rem); }
 }
+
+/* Logo CareHub (icône carrée bleu nuit) */
+.landing-brand { display: inline-flex; align-items: center; gap: 10px; }
+.landing-logo { width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0; }
+@media (max-width: 600px) {
+  .landing-logo { width: 34px; height: 34px; border-radius: 9px; }
+}

@@ -430,3 +430,11 @@ td { border-bottom-color: var(--border); }
   .card { padding: 16px; }
   .toolbar-field { min-width: 0; flex: 1 1 140px; }
 }
+
+/* Logo CareHub (icône carrée bleu nuit) */
+.topbar .brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-logo { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+.auth-logo { width: 76px; height: 76px; border-radius: 20px; display: block; margin-bottom: 16px; }
+@media (max-width: 860px) {
+  .brand-logo { width: 32px; height: 32px; border-radius: 9px; }
+}
