@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api, ApiError } from '@/lib/api';
+import InstallButton from '@/components/InstallButton';
 
 const DEMO = { email: 'admin@carehub.demo', password: 'Demo1234!' };
 
@@ -87,6 +88,8 @@ export default function LoginPage() {
         <p className="auth-switch">
           Pas encore de compte ? <Link href="/register">Créer ma clinique</Link>
         </p>
+
+        <InstallButton />
       </div>
     </main>
   );

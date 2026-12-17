@@ -20,6 +20,15 @@ La page publique présente toutes les fonctionnalités avant connexion ; la dém
 complète (patients, rendez-vous, facturation et paiements simulés) est
 accessible en un clic depuis cette page.
 
+**Application installable (PWA)** : sur téléphone comme sur ordinateur
+(Chrome, Edge, Brave), CareHub peut être installé comme une vraie application —
+icône sur l'écran d'accueil / le bureau, lancement plein écran sans barre
+d'adresse, sans téléchargement du Play Store. Le bouton « Installer CareHub »
+de la page de connexion déclenche l'installation quand le navigateur la
+propose ; sur iPhone/iPad, *Partager → « Sur l'écran d'accueil »*. Le service
+worker ne met jamais en cache les données des patients (API et pages
+connectées restent toujours en réseau).
+
 Plateforme **SaaS B2B multi-tenant** permettant à chaque clinique ou cabinet
 médical de créer son espace isolé pour gérer ses patients, ses rendez-vous,
 sa facturation et ses paiements locaux (Mobile Money).

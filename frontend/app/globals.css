@@ -390,6 +390,11 @@ td { border-bottom-color: var(--border); }
   .nav-links a.nav-active { animation: none; }
   .nav-links a { transition: none; }
 }
+/* Bouton d'installation PWA */
+.install-wrap { display: flex; justify-content: center; margin-top: 18px; }
+.install-btn { width: auto; margin-top: 0; }
+.install-ios-hint { font-size: 0.85rem; color: var(--muted); text-align: center; margin: 0; }
+
 .form-error { background: var(--danger-bg); color: var(--danger-text); border-color: transparent; }
 .progress-track { background: var(--border); }
 .badge-live { background: #dcfce7 !important; color: #166534 !important; }
