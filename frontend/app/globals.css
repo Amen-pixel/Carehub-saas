@@ -364,6 +364,39 @@ td { border-bottom-color: var(--border); }
 }
 .back-home { color: var(--primary); }
 .feedback-success { background: var(--success-bg); color: var(--success-text); border-color: transparent; }
+
+/* Formulaire d'ajout de membre : lisible en clair comme en sombre.
+   (Corrige le fond clair codé en dur #f0fdfa qui camouflait le formulaire
+   en mode sombre.) */
+.add-member-form {
+  background: var(--primary-soft);
+  border: 1.5px dashed var(--primary);
+  color: var(--text-main);
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .add-member-form {
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.16), rgba(16, 185, 129, 0.10));
+  border-color: var(--primary);
+}
+.add-member-form label { color: var(--text-main); }
+.add-member-form input,
+.add-member-form select {
+  background: var(--input-bg);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  color-scheme: light;
+}
+[data-theme="dark"] .add-member-form input,
+[data-theme="dark"] .add-member-form select { color-scheme: dark; }
+.add-member-form input::placeholder { color: var(--text-secondary); opacity: 1; }
+.add-member-form input:focus,
+.add-member-form select:focus {
+  border-color: var(--primary);
+  outline: 3px solid var(--primary-soft);
+  outline-offset: 1px;
+}
+.add-member-form .stat-hint { color: var(--text-secondary); }
+.add-member-form .form-error { margin-top: 0; }
 .demo-box { background: var(--primary-soft); border-color: var(--border); color: var(--text-secondary); }
 
 /* ── Navigation principale : onglet actif « dansant » ── */
