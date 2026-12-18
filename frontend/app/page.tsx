@@ -1,5 +1,6 @@
 import './landing.css';
 import ThemeToggle from '@/components/ThemeToggle';
+import InstallButton from '@/components/InstallButton';
 
 /* Icônes SVG inline (style « traits », cohérent avec un produit SaaS) */
 function Icon({ children }: { children: React.ReactNode }) {
@@ -157,6 +158,7 @@ export default function LandingPage() {
                 rôles, et chaque franc encaissé est validé par votre prestataire de paiement.
               </p>
               <div className="hero-ctas">
+                <InstallButton variant="hero" />
                 <a className="landing-btn landing-btn-light" href="/login">
                   Entrer dans la démo en 1 clic
                 </a>

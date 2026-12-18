@@ -288,6 +288,12 @@
 [data-theme="dark"] .browser-frame img.shot-dark { display: block; }
 [data-theme="dark"] .browser-frame img.shot-light { display: none; }
 
+/* Bouton d'installation PWA dans le héros */
+.install-wrap-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
+.install-btn-hero { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+.install-ios-hint-hero { color: rgba(255, 255, 255, 0.85); margin: 0; max-width: 560px; }
+.install-ios-hint-hero strong { color: #fff; }
+
 /* ═══════════ Mobile (≤600px) : nav compacte, sections resserrées ═══════════ */
 @media (max-width: 600px) {
   .landing-nav-inner { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
