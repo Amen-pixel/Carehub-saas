@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Providers from '@/components/ThemeProvider';
 import PwaRegister from '@/components/PwaRegister';
+import ZoomLock from '@/components/ZoomLock';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Providers>{children}</Providers>
         <PwaRegister />
+        <ZoomLock />
       </body>
     </html>
   );

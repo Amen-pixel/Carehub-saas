@@ -1,9 +1,10 @@
 * { box-sizing: border-box; }
 
-/* Application native installée : pas de zoom au double-tap ni au pincement.
-   Le défilement vertical reste naturel ; le zoom navigateur est bloqué. */
+/* Application native installée : AUCUN zoom (pincement, double-tap).
+   pan-x / pan-y autorisent les défilements horizontal et vertical
+   (tableaux, navigation défilante) mais interdisent le pincement-zoom. */
 html {
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
   -webkit-tap-highlight-color: transparent;
 }
 body {
