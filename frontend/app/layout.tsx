@@ -26,9 +26,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  // Évite le zoom parasite au double-tap sur les écrans tactiles (app installée)
+  // Comportement d'application native installée : aucun zoom au pincement
+  // ni au double-tap (complété par touch-action dans globals.css).
   maximumScale: 1,
   userScalable: false,
+  viewportFit: 'cover',
   themeColor: '#4F46E5',
 };
 

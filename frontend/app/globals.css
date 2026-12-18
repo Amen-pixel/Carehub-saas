@@ -1,5 +1,19 @@
 * { box-sizing: border-box; }
 
+/* Application native installée : pas de zoom au double-tap ni au pincement.
+   Le défilement vertical reste naturel ; le zoom navigateur est bloqué. */
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  overscroll-behavior-y: none;
+}
+/* Sur mobile, les champs doivent faire 16px minimum sinon iOS zoome au focus */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
 :root {
   /* Design system 60-30-10 — Mode clair */
   --bg-main: #F4F6FA;
